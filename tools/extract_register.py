@@ -56,7 +56,7 @@ def annex(path):
 
 def main(projects, data):
     out = []
-    cards = os.path.join(projects, 'Temporary folder Project 11 - DBA Reference Events', 'Register Cards')
+    cards = os.path.join(projects, 'Project 11 - DBA Reference Events', 'Register Cards')
     for o in json.load(open(data, encoding='utf-8')):
         des = o['d']; pre = des.split('-')[1]
         c = card(os.path.join(cards, des + '_Register_Card.md'))
