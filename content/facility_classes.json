@@ -1,14 +1,9 @@
 {
- "source": "DBA_Facility_Class_Register.xlsx (Project 0), read 1 November 2026; titles only, not part of the frozen edition",
+ "source": "DBA_Facility_Class_Register.xlsx (Project 0), read 1 November 2026; titles only, not part of the frozen edition; nuclear titles read 9 December 2026",
  "sectors": {
   "energy": [
    {
     "title": "Large hydroelectric storage",
-    "status": "written",
-    "group": "Electric power"
-   },
-   {
-    "title": "Large extra-high-voltage transmission substation",
     "status": "written",
     "group": "Electric power"
    },
@@ -48,6 +43,11 @@
     "group": "Electric power"
    },
    {
+    "title": "Distribution control center",
+    "status": "planned",
+    "group": "Electric power"
+   },
+   {
     "title": "Natural gas transmission",
     "status": "written",
     "group": "Natural gas"
@@ -66,11 +66,6 @@
     "title": "LNG terminal",
     "status": "planned",
     "group": "Natural gas"
-   },
-   {
-    "title": "Petroleum refining",
-    "status": "written",
-    "group": "Petroleum"
    },
    {
     "title": "Offshore crude production",
@@ -290,6 +285,44 @@
    },
    {
     "title": "Dam-safety coordination",
+    "status": "planned"
+   }
+  ],
+  "nuclear": [
+   {
+    "title": "Small modular reactors and multi-module campuses",
+    "status": "written"
+   },
+   {
+    "title": "Research and test reactors",
+    "status": "written"
+   },
+   {
+    "title": "Medical isotope production",
+    "status": "written"
+   },
+   {
+    "title": "Fuel cycle: conversion, enrichment and fabrication",
+    "status": "written"
+   },
+   {
+    "title": "High-activity sealed sources in use",
+    "status": "written"
+   },
+   {
+    "title": "Independent spent fuel storage installations",
+    "status": "written"
+   },
+   {
+    "title": "Damaged reactors under confinement",
+    "status": "written"
+   },
+   {
+    "title": "Sector coordination: fleet operators and offsite response",
+    "status": "written"
+   },
+   {
+    "title": "Advanced non-light-water reactors and microreactors",
     "status": "planned"
    }
   ]

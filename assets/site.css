@@ -83,3 +83,10 @@ table.reidx td{vertical-align:top;border-bottom:1px solid var(--rule);padding:10
 table.reidx td:nth-child(3){white-space:nowrap}
 @media (max-width:640px){h1{font-size:31px}body{font-size:18px}.sowhat{font-size:20px}header.top nav a{font-size:15px}}
 @media print{header.top nav,.draftbar,.strip{display:none}.card{break-inside:avoid}}
+.panel{margin-top:28px}
+.panel>h2{border-bottom:2px solid var(--ink);padding-bottom:4px}
+.card.empty{border-style:dashed;justify-content:center}
+.tlp{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.tlp{background:#000}
+.tlp.clear{color:#fff}
+.tlp.amber,.tlp.amber-strict{color:#FFC000;font-style:normal}

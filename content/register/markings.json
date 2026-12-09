@@ -1,0 +1,74 @@
+{
+ "DBA-W-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-COMM-UC-2": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-CHEM-UC-3": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-TRAN-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-ESS-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-DAMS-UC-3": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-HPH-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-IT-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-FIN-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-FA-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-CM-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-DIB-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-GF-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-CF-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-EN-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-EN-UC-2": {
+  "marking": "TLP:AMBER+STRICT",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-GAS-UC-LNG": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ },
+ "DBA-MA-UC-1": {
+  "marking": "TLP:AMBER",
+  "basis": "Index Design_Basis_Advisor_Corpus_Index_v0_70.json, highest section marking"
+ }
+}

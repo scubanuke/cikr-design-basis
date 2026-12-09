@@ -75,7 +75,15 @@
   "energy": {
    "f": "F-4",
    "t": "A field's share of its region sets the cascade, whatever removes it. Aliso Canyon held about two-thirds of its company's storage, and it was an injection ban and a drawdown, not damage to the field, that removed it as the region's buffer.",
-   "c": "The series takes this up in a later revision."
+   "c": "The series takes this up in a later revision.",
+   "re": "DBA-GAS-RE-1"
+  },
+  "nuclear": {
+   "f": "F-1, F-2, F-6",
+   "re": "DBA-NUC-RE-2",
+   "t": "The design basis must measure a site's coping by how long outside support actually stays away, keeping the fixed floor only as a floor, count every unit on a site as challenged at once and one unit's accident as a demand on the others' recovery, and give the help that does arrive a place to connect that the same event cannot reach.",
+   "c": "*Large Light-Water Reactor* already takes the site with several units as its governing case, and the recommendations the instrument returns to it are taken at the class's next substantive revision.",
+   "note": "Proposed in 16_Nuclear_Edition_3_v0_1; corrected at v0.2 by Projects 6 (DL-1) and 11 and released at v0.3 (Project 11 Note 2026-12-09n, 9 December 2026)."
   }
  }
 }

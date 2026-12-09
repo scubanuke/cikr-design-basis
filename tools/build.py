@@ -8,6 +8,7 @@ C = lambda *p: os.path.join(ROOT, *p)
 # ---- configuration -------------------------------------------------------
 EDITION = 'CIKR Design Basis Examples, Edition 2 (November 2026)'
 EDITION_DATE = '21 November 2026'
+EDITION_NO = 2   # the edition the site shows; set 3 at the Edition 3 switch (cut of 12 December 2026)
 # The four Edition 2 records. Fill each version DOI when Zenodo reserves it; the build marks
 # the site "DOIs pending" and FINAL refuses to build until every one is filled.
 VERSION_DOI = '10.5281/zenodo.24427984'                              # Edition 1 record, version 2 (frameworks and classes)
@@ -17,6 +18,8 @@ COLLECTIONS = {   # name -> slug, concept DOI, version DOI for this edition
  'Lifelines': {'slug': 'lifelines', 'concept': '10.5281/zenodo.24428020', 'version': '10.5281/zenodo.24428021'},
  'Public Safety and Government': {'slug': 'public-safety-and-government', 'concept': '10.5281/zenodo.24428030', 'version': '10.5281/zenodo.24428031'},
  'Industry and Economy': {'slug': 'industry-and-economy', 'concept': '10.5281/zenodo.24428037', 'version': '10.5281/zenodo.24428038'},
+ # Opens at Edition 3 under a concept DOI of its own (tenth ruling of the Determination of 16 November 2026).
+ 'Nuclear Reactors, Materials and Waste': {'slug': 'nuclear-reactors-materials-and-waste', 'concept': '', 'version': '', 'from': 3},
 }
 FINAL = True     # True only for the build pushed after Zenodo publishes
 FD_EDITION_DOI = '10.5281/zenodo.23401272'   # FD, November 2026 Edition (carries FD-DBL)
@@ -37,8 +40,13 @@ SECTORS = [  # card file, slug, display name
  ('09_Financial_Services.md','financial-services','Financial Services'),('10_Food_and_Agriculture.md','food-and-agriculture','Food and Agriculture'),
  ('11_Critical_Manufacturing.md','critical-manufacturing','Critical Manufacturing'),('12_Defense_Industrial_Base.md','defense-industrial-base','Defense Industrial Base'),
  ('13_Government_Facilities.md','government-facilities','Government Facilities'),('14_Commercial_Facilities.md','commercial-facilities','Commercial Facilities'),
- ('15_Energy.md','energy','Energy')]
-ALIASES = {'Water':'water','Healthcare':'healthcare','Healthcare and Public Health':'healthcare','Food and Agriculture':'food-and-agriculture'}
+ ('15_Energy.md','energy','Energy'),
+ ('16_Nuclear.md','nuclear','Nuclear Reactors, Materials and Waste')]
+# A sector enters the site at the edition that first deposits its documents. Until EDITION_NO reaches it, its page is
+# built (for review) but not linked from the home page, the sector strip or the dependency lines, and its cards say so.
+SECTOR_FROM = {'nuclear': 3}
+def shown(slug): return SECTOR_FROM.get(slug, 1) <= EDITION_NO
+ALIASES = {'Nuclear':'nuclear','Water':'water','Healthcare':'healthcare','Healthcare and Public Health':'healthcare','Food and Agriculture':'food-and-agriculture'}
 for f,s,n in SECTORS: ALIASES.setdefault(n,s); ALIASES.setdefault(n.split(' and ')[0] if s=='water' else n,s)
 KIND = {'Sector framework':'sf','Facility class':'fc','Use case':'uc','Reference event':'re'}
 ON_REQUEST = 'This document is available to defenders and regulators on request.'
@@ -57,6 +65,10 @@ def parse_card(path):
     d['sowhat'] = re.search(r'\*\*So what\?\*\* (.+)', s).group(1).strip()
     d['depends'] = re.search(r'\*\*Depends on:\*\* (.+)', s).group(1).strip()
     d['dependedby'] = re.search(r'\*\*Depended on by:\*\* (.+)', s).group(1).strip()
+    # A sector may split into subsector panels ("### Subsector — Name"); cards before the first
+    # panel head the page and speak for the whole sector (Energy, Edition 3).
+    panels = [(m.start(), m.group(1).strip()) for m in re.finditer(r'^### Subsector — (.+)$', s, re.M)]
+    d['panels'] = [n for _, n in panels]
     for m in re.finditer(r'^## (Sector framework|Facility class|Use case|Reference event) — (.+?) \(([^)]+)\)\n(.+?)\n\*Source: ([^*]+)\*', s, re.M | re.S):
         body = m.group(4).strip()
         meta = {}
@@ -66,8 +78,9 @@ def parse_card(path):
                 meta[key.lower()] = mm.group(1).strip(); body = body[mm.end():]
         d['cards'].append({**meta, 'kind': m.group(1), 'title': m.group(2).strip(), 'des': m.group(3).strip(),
                            'body': body.replace(ON_REQUEST, '').strip(), 'onreq': ON_REQUEST in body,
-                           'src': m.group(5).strip()})
-    assert len(d['cards']) == 4, path
+                           'src': m.group(5).strip(),
+                           'panel': ([n for pos, n in panels if pos < m.start()] or [None])[-1]})
+    if not d['panels']: assert len(d['cards']) == 4, path
     return d
 
 GLOSSARY = json.load(open(C('content', 'glossary.json'), encoding='utf-8'))
@@ -89,8 +102,10 @@ EVENTS = json.load(open(C('content', 'register', 'events.json'), encoding='utf-8
 TIERS = json.load(open(C('content', 'register', 'tiers.json'), encoding='utf-8'))
 for _ev in EVENTS: _ev['tier_label'] = TIERS[_ev['des']]['tier']
 EV = {x['des']: x for x in EVENTS}
+MARKINGS = json.load(open(C('content', 'register', 'markings.json'), encoding='utf-8'))   # tools/extract_markings.py
+def tlp(m): return '<span class="tlp %s">%s</span>' % (m.split(':')[1].lower().replace('+', '-'), e(m))
 SNAME = {s: n for f, s, n in SECTORS}
-_missing = [k for k, v in COLLECTIONS.items() if not v['version'] or not v['concept']] + ([] if VERSION_DOI else ['Edition record'])
+_missing = [k for k, v in COLLECTIONS.items() if v.get('from', 1) <= EDITION_NO and (not v['version'] or not v['concept'])] + ([] if VERSION_DOI else ['Edition record'])
 if FINAL: assert not _missing, ('DOIs not filled', _missing)
 def doi(d): return '<a href="https://doi.org/%s">doi:%s</a>' % (d, d) if d else '<span class="note">DOI pending</span>'
 def re_pdf(x): return '%s%s' % (PDF_BASE, x['pdf'])   # the mirror is flat, as Edition 1's was
@@ -172,8 +187,9 @@ def page(path, title, body, desc='', terms=True):
 def strip(slug, r):
     cells = []
     for _, s, n in SECTORS:
+        if not shown(s): continue
         cells.append('<a href="%ssectors/%s.html" title="%s"%s></a>' % (r, s, e(n), ' class="on" aria-current="page"' if s == slug else ''))
-    cells.append('<span title="Nuclear Reactors, Materials and Waste: in development"></span>')
+    if not shown('nuclear'): cells.append('<span title="Nuclear Reactors, Materials and Waste: in development"></span>')
     return '<div class="strip" aria-label="All sixteen sectors">%s</div>' % ''.join(cells)
 
 def deplinks(text, r):
@@ -182,6 +198,7 @@ def deplinks(text, r):
     out = []
     for p in parts:
         s = ALIASES.get(p)
+        if s and not shown(s): s = None
         if s: out.append('<a href="%ssectors/%s.html">%s</a>' % (r, s, e(p)))
         elif p.startswith('Nuclear'): out.append('%s <span class="note">(in development)</span>' % e(p))
         else: out.append(e(p))
@@ -197,27 +214,50 @@ def date_key(t):
 # ---- sector pages ----------------------------------------------------------
 def sector_page(slug, name, d):
     r = '../'
-    cards = []
     order = {'sf': 0, 'fc': 1, 're': 2, 'uc': 3}
-    for c in sorted(d['cards'], key=lambda c: order[KIND[c['kind']]]):
-        k = KIND[c['kind']]
-        label = {'re': 'Observed · Reference event', 'uc': 'Postulated · Use case'}.get(k, c['kind'])
-        if k == 'uc':
-            foot = '<p class="onreq"><a href="%srequest.html">%s</a></p><p class="note">Summary card only. Use cases are not published.</p>' % (r, ON_REQUEST)
+    SERIES = {'Electric power': 'DBA-ES-', 'Natural gas': 'DBA-GAS-', 'Petroleum': 'DBA-OIL-'}
+    sevs_all = [x for x in EVENTS if x['sector'] == slug]
+    def count_line(c, k):
+        # "One of N" for the facility class and reference event cards; a panel counts its subsector.
+        panel = c.get('panel')
+        if k == 'fc':
+            shown = [x for x in d['cards'] if KIND[x['kind']] == 'fc' and x.get('panel') == panel]
+            n = len([o for o in FC.get(slug, []) if not panel or o.get('group') == panel]) + len(shown)
+            what, anchor = ('facility classes', '#classes')
         elif k == 're':
-            x = EV[c['des']]
-            foot = '<a href="%s%s">The event, its findings and what owners can do →</a><br><a href="%s">Read the frozen public edition (PDF) →</a><br><span class="note">Frozen in Edition 2, %s · %s collection · %s</span>' % (r, re_page(x), re_pdf(x), EDITION_DATE, e(x['collection']), doi(COLLECTIONS[x['collection']]['version']))
+            n = len([x for x in sevs_all if not panel or x['des'].startswith(SERIES.get(panel, '\0'))])
+            what, anchor = ('reference events', '#register')
         else:
-            foot = '<a href="%s%s.pdf">Read the frozen document (PDF) →</a><br><span class="note">Frozen in Edition 2, %s · %s</span>' % (PDF_BASE, e(c['src']), EDITION_DATE, doi(VERSION_DOI))
-        cards.append(f'''<article class="card {k}" id="{e(c['des'].lower())}">
+            return ''
+        where = ('in %s' % panel.lower()) if panel else 'in this sector'
+        if n <= 1: return '<span class="note">The only %s %s so far</span><br>' % (what[:-3] + 'y' if what.endswith('ies') else what[:-1], where)
+        return '<span class="note">One of %d %s %s · <a href="%s">See them all</a></span><br>' % (n, what, where, anchor)
+    def render(cs):
+      cards = []
+      for c in sorted(cs, key=lambda c: order[KIND[c['kind']]]):
+          k = KIND[c['kind']]
+          label = {'re': 'Observed · Reference event', 'uc': 'Postulated · Use case'}.get(k, c['kind'])
+          if k == 'uc':
+              foot = '<p class="onreq"><a href="%srequest.html">%s</a> · %s</p><p class="note">Summary card only. Use cases are not published.</p>' % (r, ON_REQUEST, tlp(MARKINGS[c['des']]['marking']))
+          elif k == 're' and (c['des'] not in EV or not shown(slug)):
+              foot = '<span class="note">Its public edition enters Edition %d at the cut; the event\'s own page follows then.</span>' % SECTOR_FROM.get(slug, EDITION_NO + 1)
+          elif k == 're':
+              x = EV[c['des']]
+              foot = '%s<a href="%s%s">The event, its findings and what owners can do →</a><br><a href="%s">Public edition (PDF)</a> · %s<br><span class="note">Frozen in Edition 2, %s · %s collection · %s</span>' % (count_line(c, 're'), r, re_page(x), re_pdf(x), tlp('TLP:CLEAR'), EDITION_DATE, e(x['collection']), doi(COLLECTIONS[x['collection']]['version']))
+          elif not shown(slug):
+              foot = '%s<span class="note">Full document enters Edition %d at the cut · %s</span>' % (count_line(c, k), SECTOR_FROM[slug], doi(''))
+          else:
+              foot = '%s<a href="%s%s.pdf">Full document (PDF)</a> · %s<br><span class="note">Frozen in Edition 2, %s · %s</span>' % (count_line(c, k), PDF_BASE, e(c['src']), tlp('TLP:CLEAR'), EDITION_DATE, doi(VERSION_DOI))
+          cards.append(f'''<article class="card {k}" id="{e(c['des'].lower())}">
 <span class="kind">{e(label)}</span>
 <h3>{e(c['title'])}</h3><p class="des">{e(c['des'])}</p>
 <p>{inline(c['body'])}</p>
 <div class="foot">{foot}</div>
 </article>''')
+      return ''.join(cards)
     extra = ''
     if slug == 'energy':
-        extra = f'<p class="prose">Energy is one sector with three subsectors: electric power, natural gas and petroleum. The edition also freezes the <a href="{PDF_BASE}DBA-GAS-Sector_Framework_v1_16.pdf">Natural Gas Sector Framework</a> (DBA-GAS-Sector_Framework, version 1.16), under which the facility class and the reference event shown here sit.</p>'
+        extra = '<p class="prose">Energy is one sector with three subsectors: electric power, natural gas and petroleum. The two cards at the top speak for the whole sector. Each subsector then shows its own framework, a facility class, a real event that class proposed and, where one is written, a use case.</p>'
     others = FC.get(slug, [])
     olist = ''
     if others:
@@ -227,19 +267,36 @@ def sector_page(slug, name, d):
         for g, items in groups.items():
             lis = ''.join('<li>%s <span class="st">— %s</span></li>' % (e(o['title']), 'written, available on request' if o['status'] == 'written' else 'planned') for o in items)
             parts.append(('<h3>%s</h3>' % e(g) if g else '') + '<ul>%s</ul>' % lis)
-        olist = '<section class="others"><h2>Other facility classes in this sector</h2>%s<p class="note">These may change as the facility class work rolls out.</p></section>' % ''.join(parts)
+        olist = '<section class="others" id="classes"><h2>Other facility classes in this sector</h2>%s<p class="note">These may change as the facility class work rolls out.</p></section>' % ''.join(parts)
     design = ''
     dl = DESIGN['lines'].get(slug)
     if dl and not dl.get('hold'):
-        retitle = [c['title'] for c in d['cards'] if KIND[c['kind']] == 're'][0]
+        retitle = [c['title'] for c in d['cards'] if KIND[c['kind']] == 're' and c['des'] == dl.get('re', c['des'])][0]
         design = '<section class="design"><h2>What it means for the design</h2><p class="note">%s</p><p class="prose">%s %s</p><p class="note">From the findings of <em>%s</em> (%s).</p></section>' % (e(DESIGN['intro']), inline(dl['t']), inline(dl['c']), e(retitle), e(dl['f']))
     sevs = sorted([x for x in EVENTS if x['sector'] == slug], key=lambda x: date_key(x['date']), reverse=True)
-    feat = [c['des'] for c in d['cards'] if KIND[c['kind']] == 're'][0]
-    lis = ''.join('<li><a href="%s%s">%s</a>%s <span class="st">— %s · %s</span></li>' % (r, re_page(x), e(x['title']), ' <span class="note">(shown above)</span>' if x['des'] == feat else '', e(x['date']), e(x['tier_label'])) for x in sevs)
-    register = '<section class="others" id="register"><h2>Every reference event in this sector</h2><p class="note">Newest first. Each opens to a page of its own, with what happened, the tier, each finding in a line, the annex for asset owners, and the frozen public edition.</p><ul>%s</ul></section>' % lis
+    feat = {c['des'] for c in d['cards'] if KIND[c['kind']] == 're'}
+    li = lambda xs: '<ul>%s</ul>' % ''.join('<li><a href="%s%s">%s</a>%s <span class="st">— %s · %s</span></li>' % (r, re_page(x), e(x['title']), ' <span class="note">(shown above)</span>' if x['des'] in feat else '', e(x['date']), e(x['tier_label'])) for x in xs)
+    if d['panels']:   # Energy: listed by subsector, from the designation's series
+        SERIES = {'Electric power': 'DBA-ES-', 'Natural gas': 'DBA-GAS-', 'Petroleum': 'DBA-OIL-'}
+        grp = ''.join('<h3>%s</h3>%s' % (e(n), li([x for x in sevs if x['des'].startswith(SERIES.get(n, '\0'))])) for n in d['panels'])
+        rest = [x for x in sevs if not any(x['des'].startswith(v) for v in SERIES.values())]
+        lis = grp + (('<h3>Whole sector</h3>' + li(rest)) if rest else '')
+    else:
+        lis = li(sevs)
+    if not sevs: lis = '<p class="note">This sector\'s reference events join the register at Edition %d.</p>' % SECTOR_FROM.get(slug, EDITION_NO + 1)
+    register = '<section class="others" id="register"><h2>Every reference event in this sector</h2><p class="note">Newest first. Each opens to a page of its own, with what happened, the tier, each finding in a line, the annex for asset owners, and the frozen public edition.</p>%s</section>' % lis
     chapter = ''
     if MASTER_DRAFT_LIVE and slug in MASTER_DRAFT_CHAPTERS:
         chapter = '<p class="notice">The master draft reads this example in <a href="%smaster-draft.html">%s</a>.</p>' % (r, e(MASTER_DRAFT_CHAPTERS[slug]))
+    if d['panels']:
+        head = [c for c in d['cards'] if c['panel'] is None]
+        cardblock = '<div class="cards">%s</div>' % render(head)
+        for n in d['panels']:
+            pc = [c for c in d['cards'] if c['panel'] == n]
+            empty = '' if any(KIND[c['kind']] == 'uc' for c in pc) else '<article class="card uc empty"><span class="kind">Postulated · Use case</span><p class="note">No use case is shown for this subsector.</p></article>'
+            cardblock += '<section class="panel" id="%s"><h2>%s</h2><div class="cards">%s%s</div></section>' % (e(re.sub(r'\W+', '-', n.lower())), e(n), render(pc), empty)
+    else:
+        cardblock = '<div class="cards">\n%s\n</div>' % render(d['cards'])
     body = f'''<p class="eyebrow">Sector</p>
 <h1>{e(name)}</h1>
 {strip(slug, r)}
@@ -247,9 +304,7 @@ def sector_page(slug, name, d):
 <div class="deps"><div><span class="lbl">Depends on</span><br>{deplinks(d['depends'], r)}</div><div><span class="lbl">Depended on by</span><br>{deplinks(d['dependedby'], r)}</div></div>
 {extra}
 <p class="prose note">The framework and facility class set the design basis. The last two cards keep evidence and hypothesis apart: <strong>Observed</strong> is a real event and what it showed; <strong>Postulated</strong> is a scenario the design must withstand.</p>
-<div class="cards">
-{''.join(cards)}
-</div>
+{cardblock}
 {design}
 {register}
 {chapter}
@@ -258,8 +313,8 @@ def sector_page(slug, name, d):
 
 # ---- top pages -----------------------------------------------------------
 def home():
-    tree = ''.join('<a href="sectors/%s.html">%s<small>%s</small></a>' % (s, e(n), e(d['cards'][1]['title'])) for s, n, d in DATA)
-    tree += '<span class="held">Nuclear Reactors, Materials and Waste<small>In development</small></span>'
+    tree = ''.join('<a href="sectors/%s.html">%s<small>%s</small></a>' % (s, e(n), e(' · '.join(d['panels']) if d['panels'] else d['cards'][1]['title'])) for s, n, d in DATA if shown(s))
+    if not shown('nuclear'): tree += '<span class="held">Nuclear Reactors, Materials and Waste<small>In development</small></span>'
     sw = ''.join('<p>%s</p>' % inline(p) for p in PAGES['home']['sowhat'])
     readers = ''.join('<li><a href="readers/%s.html">%s</a> — %s</li>' % (k, e(v['title']), e(v['blurb'])) for k, v in READERS.items())
     md = '<p>The master draft that reads these examples together, <a href="master-draft.html"><em>Governing Generative AI in Critical Infrastructure Control</em></a>, has a page of its own.</p>' if MASTER_DRAFT_LIVE else ''
@@ -302,13 +357,14 @@ def readers():
 <p class="prose">Fuller use cases and more detailed versions are released to defenders, regulators and researchers on request. See <a href="../request.html">Ask for more</a>.</p>'''
         page('readers/%s.html' % k, '%s — CIKR Design Basis Examples' % v['title'], body, v['blurb'])
 
+NUMWORD = {14: 'fourteen', 15: 'fifteen', 16: 'sixteen'}
 TIER_ORDER = ['Military-action tier met', 'Military action, tier not established', 'Adversarial, not military action', 'No adversary established']
 def reference_events():
     rows = sorted(EVENTS, key=lambda x: (date_key(x['date']), x['des']))
     trs = ''.join('<tr data-date="%s" data-tier="%d"><td><a href="%s">%s</a><br><span class="note">%s</span></td><td><a href="sectors/%s.html">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>'
                   % ('%s-%02d-%02d' % (lambda k: (k[0], k[1] + 1, k[2]))(date_key(x['date'])), TIER_ORDER.index(x['tier_label']), re_page(x), e(x['title']), e(x['des']), x['sector'], e(SNAME[x['sector']]), e(x['collection']), e(x['date']), e(x['tier_label'])) for x in rows)
     body = f'''<p class="eyebrow">Observed events, all sectors</p><h1>The reference event register</h1>
-<p class="prose">A reference event reads a real event back through the design basis to ask whether the method was sufficient. This register lists every reference event in <em>{e(EDITION)}</em>: {len(EVENTS)} events across fifteen sectors, oldest first. Select a column heading to sort by it. Each event opens to a page of its own with what happened, the tier, each finding in a line, the annex written for asset owners, and the frozen public edition with its DOI. Nuclear events join at the edition nuclear enters the site.</p>
+<p class="prose">A reference event reads a real event back through the design basis to ask whether the method was sufficient. This register lists every reference event in <em>{e(EDITION)}</em>: {len(EVENTS)} events across {NUMWORD[len({x['sector'] for x in EVENTS})]} sectors, oldest first. Select a column heading to sort by it. Each event opens to a page of its own with what happened, the tier, each finding in a line, the annex written for asset owners, and the frozen public edition with its DOI.{'' if shown('nuclear') else ' Nuclear events join at the edition nuclear enters the site.'}</p>
 <p class="prose note">The tier is the instrument's reading of whether the event shows all four marks of deliberate military action: intentionality, persistence, precision and denial. It is not a finding of who acted.</p>
 <div class="tablewrap"><table class="reidx sortable"><thead><tr><th data-k="0">Event</th><th data-k="1">Sector</th><th data-k="2">Collection</th><th data-k="date">Date</th><th data-k="tier">Tier</th></tr></thead><tbody>{trs}</tbody></table></div>
 <script>
@@ -317,7 +373,7 @@ document.querySelectorAll('table.sortable th').forEach(function(th){{th.style.cu
  rows.sort(function(a,b){{var x,y;if(k==='date'){{x=a.dataset.date;y=b.dataset.date}}else if(k==='tier'){{x=+a.dataset.tier;y=+b.dataset.tier;return asc?x-y:y-x}}else{{x=a.cells[+k].textContent;y=b.cells[+k].textContent}}return asc?x.localeCompare(y):y.localeCompare(x)}});
  rows.forEach(function(r){{tb.appendChild(r)}});th.closest('tr').querySelectorAll('th').forEach(function(h){{delete h.dataset.asc}});th.dataset.asc=asc?'1':'0';}});}});
 </script>'''
-    page('reference-events.html', 'Reference event register — CIKR Design Basis Examples', body, 'Every reference event in the edition, across fifteen sectors, with its date, collection and tier.')
+    page('reference-events.html', 'Reference event register — CIKR Design Basis Examples', body, 'Every reference event in the edition, across %s sectors, with its date, collection and tier.' % NUMWORD[len({x['sector'] for x in EVENTS})])
 
 STUB_NOTE = 'One section of this document is withheld from the public edition and is available to defenders and regulators on request.'
 def annex_html(blocks):

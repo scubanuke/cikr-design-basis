@@ -16,7 +16,7 @@ from docx.text.paragraph import Paragraph
 SLUG = {'W': 'water', 'COMM': 'communications', 'CHEM': 'chemical', 'TRAN': 'transportation',
         'ESS': 'emergency-services', 'DAMS': 'dams', 'HPH': 'healthcare', 'IT': 'information-technology',
         'FIN': 'financial-services', 'FA': 'food-and-agriculture', 'CM': 'critical-manufacturing',
-        'DIB': 'defense-industrial-base', 'GF': 'government-facilities', 'CF': 'commercial-facilities', 'GAS': 'energy', 'ES': 'energy', 'OIL': 'energy'}
+        'DIB': 'defense-industrial-base', 'GF': 'government-facilities', 'CF': 'commercial-facilities', 'GAS': 'energy', 'ES': 'energy', 'OIL': 'energy', 'NUC': 'nuclear'}
 
 def card(path):
     s = open(path, encoding='utf-8').read()
