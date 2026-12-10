@@ -409,5 +409,173 @@
  "DBA-OIL-RE-1": {
   "tier": "No adversary established",
   "confirmed": "Author's approval of the label, 21 Nov 2026."
+ },
+ "DBA-ES-RE-2": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-3": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-4": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-5": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-6": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-9": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-10": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-11": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-12": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-13": {
+  "tier": "Adversarial, not military action",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-16": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-ES-RE-19": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-GAS-RE-2": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-GAS-RE-3": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-GAS-RE-4": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-2": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-5": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-6": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-9": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-11": {
+  "tier": "Adversarial, not military action",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-12": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-OIL-RE-13": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-DIB-RE-4": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-1": {
+  "tier": "Military-action tier met",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-2": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-3": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-4": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-5": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-6": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-7": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-8": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-9": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-10": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-11": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-12": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-13": {
+  "tier": "Adversarial, not military action",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-14": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-15": {
+  "tier": "Military action, tier not established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-16": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-17": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-18": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
+ },
+ "DBA-NUC-RE-19": {
+  "tier": "No adversary established",
+  "confirmed": "Author's agreement to the Edition 3 register index, 10 Dec 2026."
  }
 }

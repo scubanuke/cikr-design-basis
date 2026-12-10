@@ -6,28 +6,33 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = lambda *p: os.path.join(ROOT, *p)
 
 # ---- configuration -------------------------------------------------------
-EDITION = 'CIKR Design Basis Examples, Edition 2 (November 2026)'
-EDITION_DATE = '21 November 2026'
-EDITION_NO = 2   # the edition the site shows; set 3 at the Edition 3 switch (cut of 12 December 2026)
-# The four Edition 2 records. Fill each version DOI when Zenodo reserves it; the build marks
+EDITION = 'CIKR Design Basis Examples, Edition 3 (December 2026)'
+EDITION_DATE = '10 December 2026'
+EDITION_MONTH = 'December 2026'
+EDITION_NO = 3   # the edition the site shows
+PREV_EDITION_DATE = '21 November 2026'   # Edition 2's cut, for documents Edition 3 carries forward unchanged
+# The five Edition 3 records. Fill each version DOI when Zenodo reserves it; the build marks
 # the site "DOIs pending" and FINAL refuses to build until every one is filled.
-VERSION_DOI = '10.5281/zenodo.24427984'                              # Edition 1 record, version 2 (frameworks and classes)
+VERSION_DOI = '10.5281/zenodo.25049997'                              # Edition 1 record, version 3 (frameworks and classes)
 CONCEPT_DOI = '10.5281/zenodo.23863985'
 EDITION1_VERSION_DOI = '10.5281/zenodo.23863986'
 COLLECTIONS = {   # name -> slug, concept DOI, version DOI for this edition
- 'Lifelines': {'slug': 'lifelines', 'concept': '10.5281/zenodo.24428020', 'version': '10.5281/zenodo.24428021'},
- 'Public Safety and Government': {'slug': 'public-safety-and-government', 'concept': '10.5281/zenodo.24428030', 'version': '10.5281/zenodo.24428031'},
- 'Industry and Economy': {'slug': 'industry-and-economy', 'concept': '10.5281/zenodo.24428037', 'version': '10.5281/zenodo.24428038'},
+ 'Lifelines': {'slug': 'lifelines', 'concept': '10.5281/zenodo.24428020', 'version': '10.5281/zenodo.25050423'},
+ 'Public Safety and Government': {'slug': 'public-safety-and-government', 'concept': '10.5281/zenodo.24428030', 'version': '10.5281/zenodo.25050441'},
+ 'Industry and Economy': {'slug': 'industry-and-economy', 'concept': '10.5281/zenodo.24428037', 'version': '10.5281/zenodo.25050466'},
  # Opens at Edition 3 under a concept DOI of its own (tenth ruling of the Determination of 16 November 2026).
- 'Nuclear Reactors, Materials and Waste': {'slug': 'nuclear-reactors-materials-and-waste', 'concept': '', 'version': '', 'from': 3},
+ 'Nuclear Reactors, Materials and Waste': {'slug': 'nuclear-reactors-materials-and-waste', 'concept': '10.5281/zenodo.25050598', 'version': '10.5281/zenodo.25050599', 'from': 3},
 }
 FINAL = True     # True only for the build pushed after Zenodo publishes
 FD_EDITION_DOI = '10.5281/zenodo.23401272'   # FD, November 2026 Edition (carries FD-DBL)
 SCRM_DOI = '10.5281/zenodo.21365261'
-PDF_BASE = 'https://scubanuke.github.io/publications/cikr/edition-2/'
+PDF_BASE = 'https://scubanuke.github.io/publications/cikr/edition-3/'
+# The PDFs new or restated in Edition 3; every other file is carried forward from Edition 2 unchanged.
+E3_NEW = set(json.load(open(C('content', 'register', 'edition3_new.json'), encoding='utf-8')))
+def frozen(pdf): return 'Frozen in Edition 3, %s' % EDITION_DATE if pdf in E3_NEW else 'Frozen in Edition 2, %s; carried in Edition 3' % PREV_EDITION_DATE
 SUBSTACK = 'https://timroxey.substack.com'
 DRAFT_BANNER = True          # set False for the public launch
-BANNER_TEXT = 'Early preview — November 2026'
+BANNER_TEXT = 'Early preview — December 2026'
 MASTER_DRAFT_LIVE = False    # set True when Project 2 deposits the master draft
 MASTER_DRAFT_DOI = ''        # fill when deposited
 MASTER_DRAFT_CHAPTERS = {}   # sector slug -> chapter title, from Project 2's chapter-to-sector map
@@ -172,7 +177,7 @@ def page(path, title, body, desc='', terms=True):
 {body}
 </main>
 <footer class="site"><div class="in">
-<p>Every document linked from this site is frozen in <em>{e(EDITION)}</em>, as it stood on {EDITION_DATE}: the sector frameworks and facility classes in the edition record ({doi(VERSION_DOI)}), and the reference events in three collections, Lifelines, Public Safety and Government, and Industry and Economy. Each is a working draft, marked DRAFT on its cover. The working documents continue to change, and later editions will record them. <a href="https://doi.org/{EDITION1_VERSION_DOI}">Edition 1</a> stays citable for what it contains.</p>
+<p>Every document linked from this site is frozen in <em>{e(EDITION)}</em>: the sector frameworks and facility classes in the edition record ({doi(VERSION_DOI)}), and the reference events in four collections, Lifelines, Public Safety and Government, Industry and Economy, and Nuclear Reactors, Materials and Waste. The energy and nuclear documents and the reference events new in this edition stand as they did on {EDITION_DATE}; the rest are carried forward unchanged from Edition 2, as they stood on {PREV_EDITION_DATE}. Each is a working draft, marked DRAFT on its cover. The working documents continue to change, and later editions will record them. <a href="https://doi.org/{EDITION1_VERSION_DOI}">Edition 1</a> and <a href="https://doi.org/10.5281/zenodo.24427984">Edition 2</a> stay citable for what they contain.</p>
 <p>Timothy E. Roxey, Eclectic Technologies. Text and documents licensed CC BY 4.0. Questions and requests: a private message through <a href="{SUBSTACK}">timroxey.substack.com</a>.</p>
 <p>The full library of Eclectic Technologies documents, with their DOIs: <a href="https://scubanuke.github.io/publications/">Publications</a>.</p>
 </div></footer>
@@ -243,11 +248,11 @@ def sector_page(slug, name, d):
               foot = '<span class="note">Its public edition enters Edition %d at the cut; the event\'s own page follows then.</span>' % SECTOR_FROM.get(slug, EDITION_NO + 1)
           elif k == 're':
               x = EV[c['des']]
-              foot = '%s<a href="%s%s">The event, its findings and what owners can do →</a><br><a href="%s">Public edition (PDF)</a> · %s<br><span class="note">Frozen in Edition 2, %s · %s collection · %s</span>' % (count_line(c, 're'), r, re_page(x), re_pdf(x), tlp('TLP:CLEAR'), EDITION_DATE, e(x['collection']), doi(COLLECTIONS[x['collection']]['version']))
+              foot = '%s<a href="%s%s">The event, its findings and what owners can do →</a><br><a href="%s">Public edition (PDF)</a> · %s<br><span class="note">%s · %s collection · %s</span>' % (count_line(c, 're'), r, re_page(x), re_pdf(x), tlp('TLP:CLEAR'), frozen(x['pdf']), e(x['collection']), doi(COLLECTIONS[x['collection']]['version']))
           elif not shown(slug):
               foot = '%s<span class="note">Full document enters Edition %d at the cut · %s</span>' % (count_line(c, k), SECTOR_FROM[slug], doi(''))
           else:
-              foot = '%s<a href="%s%s.pdf">Full document (PDF)</a> · %s<br><span class="note">Frozen in Edition 2, %s · %s</span>' % (count_line(c, k), PDF_BASE, e(c['src']), tlp('TLP:CLEAR'), EDITION_DATE, doi(VERSION_DOI))
+              foot = '%s<a href="%s%s.pdf">Full document (PDF)</a> · %s<br><span class="note">%s · %s</span>' % (count_line(c, k), PDF_BASE, e(c['src']), tlp('TLP:CLEAR'), frozen(c['src'] + '.pdf'), doi(VERSION_DOI))
           cards.append(f'''<article class="card {k}" id="{e(c['des'].lower())}">
 <span class="kind">{e(label)}</span>
 <h3>{e(c['title'])}</h3><p class="des">{e(c['des'])}</p>
@@ -331,7 +336,7 @@ def home():
 <p class="prose">New to the idea? Start with <a href="design-basis.html">What is a design basis?</a></p>
 {md}
 <h2>Citing this site</h2>
-<p class="prose">Cite the edition: T. Roxey, <em>{e(EDITION)}</em>, Eclectic Technologies, November 2026, {doi(VERSION_DOI)}. To cite the example set as it currently stands, across editions, use <a href="https://doi.org/{CONCEPT_DOI}">doi:{CONCEPT_DOI}</a>. A reference event is cited by its collection's DOI, given on the event's own page.</p>'''
+<p class="prose">Cite the edition: T. Roxey, <em>{e(EDITION)}</em>, Eclectic Technologies, {EDITION_MONTH}, {doi(VERSION_DOI)}. To cite the example set as it currently stands, across editions, use <a href="https://doi.org/{CONCEPT_DOI}">doi:{CONCEPT_DOI}</a>. A reference event is cited by its collection's DOI, given on the event's own page.</p>'''
     page('index.html', 'CIKR Design Basis Examples', body, 'One worked design basis example for each critical infrastructure sector: the sector framework, a facility class, a use case and a real event.')
 
 def design_basis():
@@ -393,7 +398,7 @@ def event_pages():
         fl = ''.join('<li><strong>%s, %s</strong> %s</li>' % (e(f['id']), e(f['title']), e(f['text'])) for f in x['findings'])
         imp = '<p class="note">Impacted sector: %s</p>' % e(x['impacted']) if x['impacted'] else ''
         wh = '<p class="notice">%s <a href="%srequest.html">Ask for more</a>.</p>' % (STUB_NOTE, r) if x['withholds'] else ''
-        cite = 'T. Roxey, <em>%s</em> (%s), version %s, Public Edition, in <em>CIKR Design Basis Reference Events: %s, Edition 2 (November 2026)</em>, Eclectic Technologies, November 2026, %s.' % (e(x['title']), e(x['des']), e(x['version']), e(x['collection']), doi(col['version']))
+        cite = 'T. Roxey, <em>%s</em> (%s), version %s, Public Edition, in <em>CIKR Design Basis Reference Events: %s, Edition 3 (December 2026)</em>, Eclectic Technologies, December 2026, %s.' % (e(x['title']), e(x['des']), e(x['version']), e(x['collection']), doi(col['version']))
         body = f'''<p class="eyebrow"><a href="{r}sectors/{x['sector']}.html">{e(SNAME[x['sector']])}</a> · Reference event · {e(x['des'])}</p>
 <h1>{e(x['title'])}</h1>
 <p class="note">Event date: {e(x['date_full'])} · Read from instrument version {e(x['version'])} · {e(x['collection'])} collection</p>
